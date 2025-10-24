@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Village Hub - Messages</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Status Bar */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #fff;
+            border-bottom: 1px solid #eaeaea;
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #fff;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .header-actions i {
+            font-size: 18px;
+            color: #7f8c8d;
+        }
+        
+        /* Message Info */
+        .message-info {
+            padding: 15px;
+            background: #fff;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .message-count {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            color: #7f8c8d;
+        }
+        
+        .todo-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .divider {
+            height: 1px;
+            background: #eaeaea;
+            margin: 10px 0;
+        }
+        
+        /* Messages List */
+        .messages-list {
+            padding: 0 15px;
+            background: #fff;
+        }
+        
+        .message-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f1f1;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .message-item:last-child {
+            border-bottom: none;
+        }
+        
+        .message-item:hover {
+            background: #f9f9f9;
+        }
+        
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .avatar.andy { background: #3498db; }
+        .avatar.jerry { background: #2ecc71; }
+        .avatar.helen { background: #e74c3c; }
+        .avatar.zoe { background: #9b59b6; }
+        .avatar.luk { background: #f39c12; }
+        .avatar.eva { background: #1abc9c; }
+        .avatar.ella { background: #34495e; }
+        .avatar.clara { background: #d35400; }
+        .avatar.gordon { background: #16a085; }
+        
+        .message-content {
+            flex: 1;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .sender-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .message-time {
+            font-size: 12px;
+            color: #95a5a6;
+        }
+        
+        .message-text {
+            color: #7f8c8d;
+            font-size: 14px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        /* All Conversations */
+        .all-conversations {
+            padding: 15px;
+            text-align: center;
+            background: #fff;
+            border-top: 1px solid #eaeaea;
+            margin-top: 10px;
+        }
+        
+        .all-conversations a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            border-top: 1px solid #eaeaea;
+            padding: 12px 0;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #95a5a6;
+            font-size: 12px;
+        }
+        
+        .nav-item.active {
+            color: #3498db;
+        }
+        
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message-item {
+            animation: fadeIn 0.3s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .message-item:nth-child(1) { animation-delay: 0.1s; }
+        .message-item:nth-child(2) { animation-delay: 0.15s; }
+        .message-item:nth-child(3) { animation-delay: 0.2s; }
+        .message-item:nth-child(4) { animation-delay: 0.25s; }
+        .message-item:nth-child(5) { animation-delay: 0.3s; }
+        .message-item:nth-child(6) { animation-delay: 0.35s; }
+        .message-item:nth-child(7) { animation-delay: 0.4s; }
+        .message-item:nth-child(8) { animation-delay: 0.45s; }
+        .message-item:nth-child(9) { animation-delay: 0.5s; }
+        
+        /* Responsive */
+        @media (max-width: 400px) {
+            .avatar {
+                width: 45px;
+                height: 45px;
+                font-size: 16px;
+            }
+            
+            .sender-name {
+                font-size: 15px;
+            }
+            
+            .message-text {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div>9:41</div>
+        <div>
+            <i class="fas fa-signal"></i>
+            <i class="fas fa-wifi"></i>
+            <i class="fas fa-battery-three-quarters"></i>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <div class="header">
+        <div class="header-title">Smart Village Hub</div>
+        <div class="header-actions">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-ellipsis-v"></i>
+        </div>
+    </div>
+    
+    <!-- Message Info -->
+    <div class="message-info">
+        <div class="message-count">Message(1)</div>
+        <div class="todo-item">
+            <input type="checkbox" id="find-friends">
+            <label for="find-friends">Find Friends</label>
+        </div>
+        <div class="divider"></div>
+    </div>
+    
+    <!-- Messages List -->
+    <div class="messages-list">
+        <div class="message-item">
+            <div class="avatar andy">A</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <div class="sender-name">Andy</div>
+                    <div class="message-time">8:04</div>
+                </div>
+                <div class="message-text">How to list agricultural products?</div>
+            </div>
+        </div>
+        
+        <div class="message-item">
+            <div class="avatar jerry">J</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <div class="sender-name">Jerry</div>
+                    <div class="message-time">10:10</div>
+                </div>
+                <div class="message-text">Are you there?</div>
+            </div>
+        </div>
+        
+        <div class="message-item">
+            <div class="avatar helen">H</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <div class="sender-name">Helen</div>
+                    <div class="message-time">11:20</div>
+                </div>
+                <div class="message-text">I have a question</div>
+            </div>
+        </div>
+        
+        <div class="message-item">
+            <div class="avatar zoe">Z</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <div class="sender-name">Zoe</div>
+                    <div class="message-time">12:12</div>
+                </div>
+                <div class="message-text">Hello!</div>
+            </div>
+        </div>
+        
+        <div class="message-item">
+            <div class="avatar luk">L</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <div class="sender-name">Luk</div>
+                    <div class="message-time">13:33</div>
+                </div>
+                <div class="message-text">I don't understand.</div>
+            </div>
+        </div>
+        
+        <div class="message-item">
+            <div class="avatar eva">E</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <div class="sender-name">Eva</div>
+                    <div class="message-time">14:00</div>
+                </div>
+                <div class="message-text">What does this mean?</div>
+            </div>
+        </div>
+        
+        <div class="message-item">
+            <div class="avatar ella">E</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <div class="sender-name">Ella</div>
+                    <div class="message-time">15:15</div>
+                </div>
+                <div class="message-text">What's up?</div>
+            </div>
+        </div>
+        
+        <div class="message-item">
+            <div class="avatar clara">C</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <div class="sender-name">Clara</div>
+                    <div class="message-time">20:25</div>
+                </div>
+                <div class="message-text">Check please.</div>
+            </div>
+        </div>
+        
+        <div class="message-item">
+            <div class="avatar gordon">G</div>
+            <div class="message-content">
+                <div class="message-header">
+                    <div class="sender-name">Gordon</div>
+                    <div class="message-time">23:30</div>
+                </div>
+                <div class="message-text">How long does it take to get there?</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- All Conversations -->
+    <div class="all-conversations">
+        <a href="#">All conversations</a>
+    </div>
+    
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <a href="http://127.0.0.1:5500/images2/photo2.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item active">
+            <i class="fas fa-comment"></i>
+            <span>Messages</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-users"></i>
+            <span>Community</span>
+        </a>
+        <!-- Modified Profile to Me with new URL -->
+        <a href="http://127.0.0.1:5500/images2/photo10.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Me</span>
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Message item click effect
+            const messageItems = document.querySelectorAll('.message-item');
+            messageItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Add active state
+                    messageItems.forEach(m => m.style.background = '');
+                    this.style.background = '#f0f7ff';
+                    
+                    // Simulate opening a conversation
+                    const senderName = this.querySelector('.sender-name').textContent;
+                    const messageText = this.querySelector('.message-text').textContent;
+                    
+                    // In a real app, you would navigate to a conversation view
+                    console.log(`Opening conversation with ${senderName}: ${messageText}`);
+                });
+            });
+            
+            // Bottom navigation
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // For items without external links, prevent default and show notification
+                    if (this.getAttribute('href') === '#') {
+                        e.preventDefault();
+                        
+                        // Remove active class from all items
+                        navItems.forEach(nav => nav.classList.remove('active'));
+                        
+                        // Add active class to clicked item
+                        this.classList.add('active');
+                        
+                        // Show notification
+                        const page = this.querySelector('span').textContent;
+                        showNotification(`Navigating to ${page} page...`, 'info');
+                    } else {
+                        // For external links, show notification and allow navigation
+                        const page = this.querySelector('span').textContent;
+                        showNotification(`Opening ${page}...`, 'info');
+                        
+                        // Allow the default navigation to proceed
+                    }
+                });
+            });
+            
+            // Checkbox functionality
+            const checkbox = document.getElementById('find-friends');
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    // In a real app, this would trigger the "Find Friends" feature
+                    console.log('Find Friends task completed!');
+                }
+            });
+            
+            // Simulate new message notification
+            setTimeout(() => {
+                const firstMessage = document.querySelector('.message-item');
+                if (firstMessage) {
+                    firstMessage.style.borderLeft = '3px solid #3498db';
+                }
+            }, 1000);
+            
+            // Function to show notification
+            function showNotification(message, type) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.textContent = message;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: ${type === 'success' ? '#2ecc71' : '#3498db'};
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 1000;
+                    font-weight: 500;
+                    max-width: 80%;
+                    text-align: center;
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

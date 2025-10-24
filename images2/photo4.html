@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Rural Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+            overflow-x: hidden;
+        }
+        
+        /* Status Bar */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #fff;
+            border-bottom: 1px solid #eaeaea;
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        /* Header */
+        .header {
+            padding: 20px 15px;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .header-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .header-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        /* Content */
+        .content {
+            padding: 15px;
+            padding-bottom: 80px;
+        }
+        
+        /* Main Card */
+        .main-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #3498db;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            color: #3498db;
+        }
+        
+        .card-description {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+          /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #eaeaea;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #e8f4fc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+            color: #3498db;
+        }
+        
+        .service-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .service-description {
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+        
+        /* Statistics Section */
+        .stats-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #3498db;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        /* Progress Section */
+        .progress-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .progress-item {
+            margin-bottom: 20px;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .progress-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .progress-percent {
+            font-size: 14px;
+            font-weight: 600;
+            color: #3498db;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #f1f1f1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 4px;
+            transition: width 1s ease-in-out;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #f1f1f1;
+            color: #2c3e50;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            border-top: 1px solid #eaeaea;
+            padding: 12px 0;
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #95a5a6;
+            font-size: 12px;
+            flex: 1;
+        }
+        
+        .nav-item.active {
+            color: #3498db;
+        }
+        
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .main-card, .services-grid, .stats-section, .progress-section {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 400px) {
+            .services-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-title {
+                font-size: 22px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div>9:41</div>
+        <div>
+            <i class="fas fa-signal"></i>
+            <i class="fas fa-wifi"></i>
+            <i class="fas fa-battery-three-quarters"></i>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <div class="header">
+        <div class="header-title">Government</div>
+        <div class="header-subtitle">Rural Development Services</div>
+    </div>
+    
+    <!-- Content -->
+    <div class="content">
+        <!-- Main Card -->
+        <div class="main-card">
+            <div class="card-title">
+                <i class="fas fa-satellite-dish"></i>
+                Remote Rural Connectivity Plan
+            </div>
+            <div class="card-description">
+                A comprehensive initiative to provide high-speed internet and digital infrastructure 
+                to remote rural areas, enabling access to education, healthcare, and economic opportunities.
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary">
+                    <i class="fas fa-info-circle"></i>
+                    Learn More
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-map-marked-alt"></i>
+                    Check Coverage
+                </button>
+            </div>
+        </div>
+        
+        <!-- Services Grid -->
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-wifi"></i>
+                </div>
+                <div class="service-title">Connectivity Plan</div>
+                <div class="service-description">Internet access for remote areas</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-tractor"></i>
+                </div>
+                <div class="service-title">Agricultural Grants</div>
+                <div class="service-description">Support for farmers and rural businesses</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="service-title">Data Statistics</div>
+                <div class="service-description">Rural development analytics</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <div class="service-title">Financial Aid</div>
+                <div class="service-description">Subsidies and support programs</div>
+            </div>
+        </div>
+        
+        <!-- Statistics Section -->
+        
+        <!-- Progress Section -->
+        
+    </div>
+    
+    <!-- Bottom Navigation - Modified to only Home and Service -->
+    <div class="bottom-nav">
+        <a href="http://127.0.0.1:5500/images2/photo2.html" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="http://127.0.0.1:5500/images2/photo3.html" class="nav-item">
+            <i class="fas fa-concierge-bell"></i>
+            <span>Service</span>
+        </a>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Service card click functionality
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const serviceTitle = this.querySelector('.service-title').textContent;
+                    
+                    // Add click effect
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                    
+                    // Show service details
+                    let message = '';
+                    switch(serviceTitle) {
+                        case 'Connectivity Plan':
+                            message = 'Opening Rural Connectivity Plan details...';
+                            break;
+                        case 'Agricultural Grants':
+                            message = 'Opening Agricultural Grants information...';
+                            break;
+                        case 'Data Statistics':
+                            message = 'Opening Data Statistics dashboard...';
+                            break;
+                        case 'Financial Aid':
+                            message = 'Opening Financial Aid programs...';
+                            break;
+                        default:
+                            message = `Opening ${serviceTitle}...`;
+                    }
+                    
+                    // In a real app, you would navigate to the service page
+                    showNotification(message, 'info');
+                    console.log(message);
+                });
+            });
+            
+            // Button functionality
+            const learnMoreBtn = document.querySelector('.btn-primary');
+            learnMoreBtn.addEventListener('click', function() {
+                showNotification('Loading detailed information about the Rural Connectivity Plan...', 'info');
+                
+                // In a real app, you would navigate to a detailed page
+                console.log('Opening Rural Connectivity Plan details');
+            });
+            
+            const checkCoverageBtn = document.querySelector('.btn-secondary');
+            checkCoverageBtn.addEventListener('click', function() {
+                showNotification('Checking coverage in your area...', 'info');
+                
+                // Simulate API call
+                setTimeout(() => {
+                    showNotification('Coverage check complete! Showing results...', 'success');
+                }, 1500);
+            });
+            
+            // Bottom navigation functionality - Modified for direct navigation
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Remove active class from all items
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    // Get the page to show
+                    const page = this.querySelector('span').textContent;
+                    
+                    // Show notification for navigation
+                    if (page !== 'Home') {
+                        showNotification(`Navigating to ${page} page...`, 'info');
+                    }
+                });
+            });
+            
+            // Function to show notification
+            function showNotification(message, type) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.textContent = message;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: ${type === 'success' ? '#2ecc71' : '#3498db'};
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 1000;
+                    font-weight: 500;
+                    max-width: 80%;
+                    text-align: center;
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 3000);
+            }
+            
+            // Animate progress bars on load
+            setTimeout(() => {
+                const progressFills = document.querySelectorAll('.progress-fill');
+                progressFills.forEach(fill => {
+                    const width = fill.style.width;
+                    fill.style.width = '0';
+                    setTimeout(() => {
+                        fill.style.width = width;
+                    }, 500);
+                });
+            }, 1000);
+            
+            // Simulate real-time updates
+            setInterval(() => {
+                // Occasionally update statistics
+                if (Math.random() > 0.7) {
+                    const statValues = document.querySelectorAll('.stat-value');
+                    const randomStat = statValues[Math.floor(Math.random() * statValues.length)];
+                    
+                    if (randomStat.textContent.includes('%')) {
+                        // For percentage values
+                        let currentValue = parseInt(randomStat.textContent);
+                        if (currentValue < 95) {
+                            currentValue += 1;
+                            randomStat.textContent = `${currentValue}%`;
+                            randomStat.classList.add('pulse');
+                            setTimeout(() => {
+                                randomStat.classList.remove('pulse');
+                            }, 1000);
+                        }
+                    } else if (randomStat.textContent.includes('$')) {
+                        // For monetary values
+                        let currentValue = parseInt(randomStat.textContent.replace('$', '').replace('M', ''));
+                        currentValue += 1;
+                        randomStat.textContent = `$${currentValue}M`;
+                        randomStat.classList.add('pulse');
+                        setTimeout(() => {
+                            randomStat.classList.remove('pulse');
+                        }, 1000);
+                    } else {
+                        // For count values
+                        let currentValue = parseInt(randomStat.textContent.replace('K', '000').replace(',', ''));
+                        currentValue += Math.floor(Math.random() * 10) + 1;
+                        
+                        if (currentValue > 1000) {
+                            randomStat.textContent = `${(currentValue/1000).toFixed(1)}K`;
+                        } else {
+                            randomStat.textContent = currentValue.toLocaleString();
+                        }
+                        
+                        randomStat.classList.add('pulse');
+                        setTimeout(() => {
+                            randomStat.classList.remove('pulse');
+                        }, 1000);
+                    }
+                }
+            }, 8000); // Update every 8 seconds
+        });
+    </script>
+</body>
+</html>

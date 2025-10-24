@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zhicunhui Love - Student Design</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            padding: 40px 20px;
+        }
+        
+        /* Time Display */
+        .time-display {
+            font-size: 5rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .time-display::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 3px;
+        }
+        
+        /* Main Title */
+        .main-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .main-title::before, .main-title::after {
+            content: '❤';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            opacity: 0.8;
+        }
+        
+        .main-title::before {
+            left: -50px;
+        }
+        
+        .main-title::after {
+            right: -50px;
+        }
+        
+        /* Subtitle */
+        .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        /* University Info */
+        .university-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .university-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .student-design {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        /* Design Elements */
+        .design-elements {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .design-element {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s, background 0.3s;
+            cursor: pointer;
+        }
+        
+        .design-element:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .element-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .element-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+          /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 15s infinite linear;
+            z-index: -1;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 70%;
+            left: 5%;
+            animation-delay: -5s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            right: 10%;
+            animation-delay: -10s;
+        }
+        
+        .floating-element:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 5%;
+            animation-delay: -7s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(10px, 15px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, 30px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-10px, 15px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .time-display {
+                font-size: 3.5rem;
+            }
+            
+            .main-title {
+                font-size: 2.8rem;
+            }
+            
+            .main-title::before, .main-title::after {
+                font-size: 1.8rem;
+            }
+            
+            .main-title::before {
+                left: -35px;
+            }
+            
+            .main-title::after {
+                right: -35px;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .design-elements {
+                gap: 15px;
+            }
+            
+            .design-element {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .element-icon {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .time-display {
+                font-size: 2.8rem;
+            }
+            
+            .main-title {
+                font-size: 2.2rem;
+            }
+            
+            .main-title::before, .main-title::after {
+                font-size: 1.5rem;
+            }
+            
+            .main-title::before {
+                left: -25px;
+            }
+            
+            .main-title::after {
+                right: -25px;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .university-info {
+                padding: 20px;
+            }
+            
+            .university-name {
+                font-size: 1.3rem;
+            }
+            
+            .student-design {
+                font-size: 1rem;
+            }
+            
+            .design-elements {
+                gap: 10px;
+            }
+            
+            .design-element {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .element-icon {
+                font-size: 1.5rem;
+            }
+            
+            .element-name {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<>
+    <!-- Floating Background Elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <div class="container">
+        <!-- Time Display -->
+        <div class="time-display" id="timeDisplay">14:30</div>
+        
+        <!-- Main Title -->
+        <h1 class="main-title"> </h1>
+        
+        <!-- Subtitle -->
+        <div class="subtitle">Design with Passion, Create with Love</div>
+        
+        <!-- University Info -->
+        <div class="university-info">
+            <div class="university-name">Zhicunhui</div>
+            <a href="http://127.0.0.1:5500/images2/photo2.html">enter</a>
+        </div>
+        
+        <!-- Design Elements -->
+        
+        <!-- Footer -->
+        <div class="footer">
+            &copy; 2025 Tianjing University of Technology and Education
+        </div>
+    </div>
+
+    <script>
+        // Update time display
+        function updateTime() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('timeDisplay').textContent = `${hours}:${minutes}`;
+        }
+        
+        // Initialize time and update every minute
+        updateTime();
+        setInterval(updateTime, 60000);
+        
+        // Add click animation to design elements
+        const designElements = document.querySelectorAll('.design-element');
+        designElements.forEach(element => {
+            element.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+                
+                const elementName = this.querySelector('.element-name').textContent;
+                alert(`Exploring ${elementName} works from Tianlin University students`);
+            });
+        });
+        
+        // Add floating animation to main title
+        const mainTitle = document.querySelector('.main-title');
+        setInterval(() => {
+            mainTitle.style.transform = 'translateY(-5px)';
+            setTimeout(() => {
+                mainTitle.style.transform = 'translateY(0)';
+            }, 1000);
+        }, 3000);
+        
+        // Add color change animation to heart symbols
+        const hearts = document.querySelectorAll('.main-title::before, .main-title::after');
+        setInterval(() => {
+            const colors = ['#ff6b6b', '#ff8e8e', '#ffafaf', '#ff5252', '#ff3838'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // We can't directly style pseudo-elements with JS, so we'll add a style tag
+            const style = document.createElement('style');
+            style.textContent = `
+                .main-title::before, .main-title::after {
+                    color: ${randomColor} !important;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Remove the style after a short time to allow for the next change
+            setTimeout(() => {
+                document.head.removeChild(style);
+            }, 500);
+        }, 2000);
+        
+        // Add background gradient animation
+        let hue = 200;
+        function animateBackground() {
+            hue = (hue + 0.5) % 360;
+            document.body.style.background = `linear-gradient(135deg, hsl(${hue}, 70%, 50%) 0%, hsl(${hue + 40}, 70%, 50%) 100%)`;
+            requestAnimationFrame(animateBackground);
+        }
+        animateBackground();
+    </script>
+</body>
+</html>

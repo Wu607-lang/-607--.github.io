@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Ranking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+            overflow-x: hidden;
+        }
+        
+        /* Status Bar */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #fff;
+            border-bottom: 1px solid #eaeaea;
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        /* Header */
+        .header {
+            padding: 20px 15px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .header-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .header-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: white;
+            padding: 0 15px;
+            border-bottom: 1px solid #eaeaea;
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 15px 20px;
+            font-weight: 500;
+            color: #7f8c8d;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .tab.active {
+            color: #3498db;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        /* Content */
+        .content {
+            padding: 15px;
+            padding-bottom: 100px; /* Increased padding to accommodate 6 navigation items */
+        }
+        
+        /* Ranking Section */
+        .ranking-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .section-title i {
+            color: #3498db;
+        }
+        
+        /* Ranking List */
+        .ranking-list {
+            margin-bottom: 20px;
+        }
+        
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f1f1;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .ranking-item:hover {
+            background: #f9f9f9;
+        }
+        
+        .ranking-item:last-child {
+            border-bottom: none;
+        }
+        
+        .rank {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f1f1f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 15px;
+            color: #7f8c8d;
+            flex-shrink: 0;
+        }
+        
+        .rank.top {
+            background: #ffeaa7;
+            color: #e17055;
+        }
+        
+        .rank-1 {
+            background: #ffd700;
+            color: white;
+        }
+        
+        .rank-2 {
+            background: #c0c0c0;
+            color: white;
+        }
+        
+        .rank-3 {
+            background: #cd7f32;
+            color: white;
+        }
+        
+        .product-info {
+            flex: 1;
+        }
+        
+        .product-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        
+        .product-sales {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .product-change {
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .change-up {
+            color: #2ecc71;
+        }
+        
+        .change-down {
+            color: #e74c3c;
+        }
+        
+        /* Reconnection Section */
+        .reconnection-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        .reconnection-icon {
+            font-size: 48px;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .reconnection-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .reconnection-description {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        .reconnect-btn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .reconnect-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            border-top: 1px solid #eaeaea;
+            padding: 12px 0;
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #95a5a6;
+            font-size: 12px;
+            flex: 1;
+            transition: color 0.2s;
+        }
+        
+        .nav-item.active {
+            color: #3498db;
+        }
+        
+        .nav-item:hover {
+            color: #3498db;
+        }
+        
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .ranking-item {
+            animation: fadeIn 0.4s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .ranking-item:nth-child(1) { animation-delay: 0.1s; }
+        .ranking-item:nth-child(2) { animation-delay: 0.15s; }
+        .ranking-item:nth-child(3) { animation-delay: 0.2s; }
+        .ranking-item:nth-child(4) { animation-delay: 0.25s; }
+        .ranking-item:nth-child(5) { animation-delay: 0.3s; }
+        .ranking-item:nth-child(6) { animation-delay: 0.35s; }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fa-spin {
+            animation: spin 1s linear infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 400px) {
+            .tab {
+                padding: 15px 10px;
+                font-size: 14px;
+            }
+            
+            .header-title {
+                font-size: 22px;
+            }
+            
+            .ranking-item {
+                padding: 12px 0;
+            }
+            
+            .nav-item {
+                font-size: 11px;
+            }
+            
+            .nav-item i {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div>9:41</div>
+        <div>
+            <i class="fas fa-signal"></i>
+            <i class="fas fa-wifi"></i>
+            <i class="fas fa-battery-three-quarters"></i>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <div class="header">
+        <div class="header-title">E-commerce</div>
+        <div class="header-subtitle">Real-time product rankings</div>
+    </div>
+    
+    <!-- Tabs -->
+    <div class="tabs">
+        <div class="tab active">Ranking</div>
+        <div class="tab">Analytics</div>
+        <div class="tab">Trends</div>
+        <div class="tab">History</div>
+        <div class="tab">Categories</div>
+    </div>
+    
+    <!-- Content -->
+    <div class="content">
+        <!-- Ranking List Section -->
+        <div class="ranking-section">
+            <div class="section-title">
+                <span>RankingList</span>
+                <i class="fas fa-sort-amount-down"></i>
+            </div>
+            
+            <div class="ranking-list">
+                <div class="ranking-item">
+                    <div class="rank rank-1">1</div>
+                    <div class="product-info">
+                        <div class="product-name">Wireless Bluetooth Headphones</div>
+                        <div class="product-sales">1,248 sales today</div>
+                    </div>
+                    <div class="product-change change-up">
+                        <i class="fas fa-arrow-up"></i> 12.5%
+                    </div>
+                </div>
+                
+                <div class="ranking-item">
+                    <div class="rank rank-2">2</div>
+                    <div class="product-info">
+                        <div class="product-name">Smart Fitness Watch</div>
+                        <div class="product-sales">982 sales today</div>
+                    </div>
+                    <div class="product-change change-up">
+                        <i class="fas fa-arrow-up"></i> 8.3%
+                    </div>
+                </div>
+                
+                <div class="ranking-item">
+                    <div class="rank rank-3">3</div>
+                    <div class="product-info">
+                        <div class="product-name">Portable Power Bank</div>
+                        <div class="product-sales">756 sales today</div>
+                    </div>
+                    <div class="product-change change-down">
+                        <i class="fas fa-arrow-down"></i> 2.1%
+                    </div>
+                </div>
+                
+                <div class="ranking-item">
+                    <div class="rank top">4</div>
+                    <div class="product-info">
+                        <div class="product-name">USB-C Fast Charger</div>
+                        <div class="product-sales">632 sales today</div>
+                    </div>
+                    <div class="product-change change-up">
+                        <i class="fas fa-arrow-up"></i> 5.7%
+                    </div>
+                </div>
+                
+                <div class="ranking-item">
+                    <div class="rank top">5</div>
+                    <div class="product-info">
+                        <div class="product-name">Wireless Mouse</div>
+                        <div class="product-sales">521 sales today</div>
+                    </div>
+                    <div class="product-change change-up">
+                        <i class="fas fa-arrow-up"></i> 3.2%
+                    </div>
+                </div>
+                
+                <div class="ranking-item">
+                    <div class="rank">6</div>
+                    <div class="product-info">
+                        <div class="product-name">Laptop Stand</div>
+                        <div class="product-sales">487 sales today</div>
+                    </div>
+                    <div class="product-change change-down">
+                        <i class="fas fa-arrow-down"></i> 1.5%
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Reconnection Section -->
+        <div class="reconnection-section">
+            <div class="reconnection-icon">
+                <i class="fas fa-sync-alt"></i>
+            </div>
+            <div class="reconnection-title">Reconnection</div>
+            <div class="reconnection-description">
+                Update real-time data or reconnect to the ranking service
+            </div>
+            <button class="reconnect-btn" id="reconnectBtn">
+                <i class="fas fa-redo"></i>
+                Refresh Data
+            </button>
+        </div>
+        
+        <!-- Additional Ranking Info -->
+        <div class="ranking-section">
+            <div class="section-title">
+                <span>Top Categories</span>
+                <i class="fas fa-tags"></i>
+            </div>
+            
+            <div class="ranking-list">
+                <div class="ranking-item">
+                    <div class="rank top">1</div>
+                    <div class="product-info">
+                        <div class="product-name">Electronics</div>
+                        <div class="product-sales">3,452 total sales</div>
+                    </div>
+                </div>
+                
+                <div class="ranking-item">
+                    <div class="rank top">2</div>
+                    <div class="product-info">
+                        <div class="product-name">Home & Kitchen</div>
+                        <div class="product-sales">2,187 total sales</div>
+                    </div>
+                </div>
+                
+                <div class="ranking-item">
+                    <div class="rank top">3</div>
+                    <div class="product-info">
+                        <div class="product-name">Fashion</div>
+                        <div class="product-sales">1,923 total sales</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bottom Navigation - Modified to include Customer Service button -->
+    <div class="bottom-nav">
+        <a href="http://127.0.0.1:5500/images2/photo2.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-clock"></i>
+            <span>Pending Payment</span>
+        </a>
+        <a href="#" class="nav-item active">
+            <i class="fas fa-box"></i>
+            <span>Pending Receipt</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-shipping-fast"></i>
+            <span>In Transit</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-star"></i>
+            <span>To Review</span>
+        </a>
+        <!-- Customer Service Button -->
+        <a href="http://127.0.0.1:5500/images2/photo8.html" class="nav-item" id="customerServiceBtn">
+            <i class="fas fa-headset"></i>
+            <span>Customer Service</span>
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // In a real app, you would load different content based on the tab
+                    console.log(`Switched to ${this.textContent} tab`);
+                });
+            });
+            
+            // Reconnect button functionality
+            const reconnectBtn = document.getElementById('reconnectBtn');
+            reconnectBtn.addEventListener('click', function() {
+                // Add loading animation
+                const originalHTML = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+                this.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Reset button
+                    this.innerHTML = originalHTML;
+                    this.disabled = false;
+                    
+                    // Show success message
+                    showNotification('Ranking data updated successfully!', 'success');
+                    
+                    // Update some random data to simulate refresh
+                    updateRankingData();
+                    
+                    console.log('Ranking data refreshed');
+                }, 1500);
+            });
+            
+            // Ranking item click functionality
+            const rankingItems = document.querySelectorAll('.ranking-item');
+            rankingItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const productName = this.querySelector('.product-name').textContent;
+                    const rank = this.querySelector('.rank').textContent;
+                    
+                    // Add highlight effect
+                    rankingItems.forEach(i => i.style.background = '');
+                    this.style.background = '#f0f7ff';
+                    
+                    // In a real app, you would navigate to product details
+                    console.log(`Selected ${productName} (Rank ${rank})`);
+                });
+            });
+            
+            // Bottom navigation functionality
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // For non-external link items, prevent default and show notification
+                    if (this.getAttribute('href') === '#') {
+                        e.preventDefault();
+                        
+                        // Remove active class from all items
+                        navItems.forEach(nav => nav.classList.remove('active'));
+                        
+                        // Add active class to clicked item
+                        this.classList.add('active');
+                        
+                        // Get the page to show
+                        const page = this.querySelector('span').textContent;
+                        
+                        // Show notification
+                        showNotification(`Navigating to ${page} page...`, 'info');
+                    } else {
+                        // For external links, show notification and allow navigation
+                        const page = this.querySelector('span').textContent;
+                        showNotification(`Opening ${page}...`, 'info');
+                        
+                        // Allow the default navigation to proceed
+                    }
+                });
+            });
+            
+            // Function to show notification
+            function showNotification(message, type) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.textContent = message;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: ${type === 'success' ? '#2ecc71' : '#3498db'};
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 1000;
+                    font-weight: 500;
+                    max-width: 80%;
+                    text-align: center;
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 3000);
+            }
+            
+            // Function to update ranking data (simulate real-time updates)
+            function updateRankingData() {
+                const changes = document.querySelectorAll('.product-change');
+                changes.forEach(change => {
+                    if (Math.random() > 0.7) { // 30% chance to update
+                        const isUp = Math.random() > 0.5;
+                        const percent = (Math.random() * 10).toFixed(1);
+                        
+                        if (isUp) {
+                            change.innerHTML = `<i class="fas fa-arrow-up"></i> ${percent}%`;
+                            change.className = 'product-change change-up';
+                        } else {
+                            change.innerHTML = `<i class="fas fa-arrow-down"></i> ${percent}%`;
+                            change.className = 'product-change change-down';
+                        }
+                    }
+                });
+                
+                // Update sales numbers slightly
+                const salesElements = document.querySelectorAll('.product-sales');
+                salesElements.forEach(el => {
+                    if (Math.random() > 0.7) {
+                        const currentText = el.textContent;
+                        const currentSales = parseInt(currentText.replace(/\D/g, ''));
+                        const change = Math.floor(Math.random() * 50) - 10; // -10 to +40
+                        const newSales = Math.max(1, currentSales + change);
+                        el.textContent = `${newSales.toLocaleString()}${currentText.includes('today') ? ' sales today' : ' total sales'}`;
+                    }
+                });
+            }
+            
+            // Simulate real-time updates every 10 seconds
+            setInterval(updateRankingData, 10000);
+        });
+    </script>
+</body>
+</html>
